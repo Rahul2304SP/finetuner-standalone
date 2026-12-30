@@ -21,7 +21,9 @@ Bring your own documents, models and local settings. Setup generates a small gen
 6. For response distillation, open a corpus’s **Questions and answers**, pick a local teacher and supply prompts. Review the generated replies before training a smaller student with the approved pairs. Keep test prompts separate. The app stores source assignments so related answers stay on one side of the split. Earlier training cannot be undone.
 7. For GGUF export, configure the llama.cpp conversion directory and quantiser. Local dense adapters are merged on CPU into a separate copy. Q4_K_M, Q5_K_M and Q8_0 preserve the original weights. Allow room for intermediate models. Remote adapter export is disabled.
 
-The Runs page shows queue controls, health readings from the first NVIDIA GPU, recent outcomes and estimated costs based on local rental records. Keep the server running for scheduled jobs. New rentals use separate job folders. A failed verification retries the download on Continue. Older jobs in shared remote folders require manual recovery.
+Open **Checkpoints and exports** on a finished or interrupted training run to inspect file sizes and save a separate copy in the folder configured under **This PC**. Check interrupted files before using them.
+
+The Runs page shows free disk space, queue controls, health readings from the first NVIDIA GPU, recent outcomes and estimated costs based on local rental records. Keep the server running for scheduled jobs. New rentals use separate job folders. A failed verification retries the download on Continue. Older jobs in shared remote folders require manual recovery.
 
 ## Start it
 

@@ -1,5 +1,5 @@
 // Run reports and conversational tests.
-import { el, set, api, post, act, modal } from "/ui.js";
+import { el, set, api, post, act, modal, bytes, toast } from "/ui.js";
 const link = id => el("a", { href: "#/runs/" + id }, id);
 function compare(run) {
   const m = modal("Compare answers");
@@ -19,6 +19,22 @@ function compare(run) {
     ...[["Conversation",prompt],["Required phrases",required],["Forbidden phrases",forbidden]].map(([label,input]) => el("label",{class:"field"},label,input)),
     el("label",{class:"check"},save,"Keep this test in the corpus benchmark"),
     el("div", {class:"row"}, act("Compare",()=>start(false),{class:"primary"}), act("Run saved benchmark",()=>start(true)))));
+}
+
+export function checkpointPanel(run) {
+  if (!["done","failed","stopped"].includes(run.status) || !["finetune","scratch"].includes(run.type)) return null;
+  const route = "/api/runs/" + run.id + "/checkpoints";
+  return el("div",{class:"row"},act("Checkpoints and exports", async () => {
+    const {items,to} = await api(route);
+    modal("Checkpoints and exports").show(el("div",{class:"stack"},
+      el("p",{},items.length ? "Save a separate copy in " + to : "No local checkpoints or exports found."),
+      run.status !== "done" ? el("p",{class:"note warn"},"Files from an interrupted run may be incomplete.") : null,
+      items.map(({name,bytes:size}) => el("div",{class:"row between"},
+        el("b",{},name), bytes(size), act("Save a copy",async () => {
+          const {saved} = await post(route,{name});
+          toast("Saved in " + saved);
+        })))));
+  }));
 }
 
 export function evaluationPanel(run) {

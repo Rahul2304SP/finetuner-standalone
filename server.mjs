@@ -20,7 +20,7 @@ import { createHelp } from "./app/help.mjs";
 export const APP_NAME = "finetuner-standalone";
 // only from the PC the program runs on, whatever the access key says: money and keys, and anything that reads or
 // writes a place on this PC by its path
-const localOnly = (method, p) => /^\/api\/(?:runs\/[\w-]+\/(?:compare|report)|corpora\/[\w-]+\/quality)$/.test(p) || (/^\/api\/vast(\/|$)/.test(p) && method !== "GET") || /^\/api\/app\/(browse|mkdir)$/.test(p) || (method !== "GET" && /^\/api\/(models|tokenizers\/add|app\/save-after|corpora\/[a-z0-9-]+\/prep\/save)(\/|$)/.test(p));
+const localOnly = (method, p) => /^\/api\/(?:runs\/[\w-]+\/(?:compare|report|checkpoints)|corpora\/[\w-]+\/quality)$/.test(p) || (/^\/api\/vast(\/|$)/.test(p) && method !== "GET") || /^\/api\/app\/(browse|mkdir)$/.test(p) || (method !== "GET" && /^\/api\/(models|tokenizers\/add|app\/save-after|corpora\/[a-z0-9-]+\/prep\/save)(\/|$)/.test(p));
 const EDITABLE = ["saveFolder", "port", "listen", "accessKey", "modelRoots", "moreModelFolders", "manifest", "sources", "python", "llamaCpp", "llamaCppQwen4", "trainers", "ocr", "ffmpeg", "ffprobe", "vision", "restic", "gpu", "watchRuns", "vast"];
 
 export async function createApp({ settings = loadSettings(), log = console.log, overrides = {} } = {}) {

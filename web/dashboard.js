@@ -30,6 +30,7 @@ export function dashboard(node, d, refresh) {
         el("a",{href:"#/runs/"+r.id,onclick:e=>e.currentTarget.closest("dialog")?.close()}, r.status+" · "+r.title, r.error ? el("div",{class:"small"},r.error):null)) : "No finished jobs."))))),
     el("div",{class:"bignums"},card ? [stat("GPU",card.utilisation,"%"),stat("Temperature",card.temperature," °C"),
       stat("Power",card.watts," W"),stat("VRAM used / total",Math.round(card.usedMiB/102.4)/10+" / "+Math.round(card.totalMiB/102.4)/10," GiB")]:null,
+      stat("Free on data drive",d.freeBytes == null ? null : (d.freeBytes / 2**30).toFixed(1)," GiB"),
       stat("Estimated active rentals","$"+cost.toFixed(2),"")),
     cost ? el("a",{class:"small",href:"#/rent"},"Based on local rental records. Check active machines and billing.") : null);
 }

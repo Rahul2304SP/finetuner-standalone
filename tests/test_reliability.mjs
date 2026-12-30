@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
+import { checkpoints, freeBytes } from "../app/checkpoints.mjs";
 import { createRuns } from "../app/runs.mjs";
 import { createQA } from "../app/qa.mjs";
 import { validateModel } from "../app/validation.mjs";
@@ -50,6 +51,25 @@ try {
   assert.equal(judge({held:{before:1,after:NaN},ordinary:{before:1,after:1}}).ok,false);
   assert.deepEqual(smallerBatch(["--batch","5","--accum","1"]),["--batch","1","--accum","5"]);
   console.log("PASS  snapshot integrity, absent and partial weights, invalid scores and odd batch sizes");
+
+  const fixture = path.join(data,"fixture");
+  const output = path.join(fixture,"model");
+  fs.mkdirSync(path.join(output,"checkpoints","checkpoint-2"), {recursive:true});
+  fs.writeFileSync(path.join(output,"checkpoints","checkpoint-2","weights"),"small");
+  fs.writeFileSync(path.join(output,"model-Q8_0.gguf"),"GGUF");
+  fs.writeFileSync(path.join(output,"private.txt"),"skip");
+  const local = {load:()=>({status:"done",type:"finetune"}),dirOf:()=>fixture};
+  const copies = path.join(data,"copies");
+  const save = name => checkpoints(local,"demo",copies,{name});
+  assert.ok(await freeBytes(data) > 0);
+  assert.deepEqual((await checkpoints(local,"demo",copies)).items,[
+    {name:"checkpoint-2",bytes:5},{name:"model-Q8_0.gguf",bytes:4}]);
+  await assert.rejects(save("../private.txt"),/Unknown checkpoint/);
+  await assert.rejects(checkpoints(local,"demo",local.dirOf(),{name:"checkpoint-2"}),/outside/);
+  const copy = await save("checkpoint-2");
+  assert.equal(fs.readFileSync(path.join(copy.saved,"checkpoint-2","weights"),"utf8"),"small");
+  assert.notEqual(copy.saved,(await save("checkpoint-2")).saved);
+  console.log("PASS  local checkpoint inventory and separate copies without overwrites");
 
   const order = [];
   runs.calls.step = ({name}) => {order.push(name); if (name==="check" && order.length===3) throw Error("short download");};

@@ -1,5 +1,6 @@
 // The web routes for corpuses, runs and rented machines. Every answer is JSON: {status: "success", ...} or
 // {status: "error", response: "why, in words"}. AGENTS.md lists them all.
+import { checkpoints, freeBytes } from "./checkpoints.mjs";
 import { snapshot } from "./snapshot.mjs";
 import { simulate } from "./simulation.mjs";
 import { evaluation } from "./evaluation.mjs";
@@ -197,13 +198,15 @@ export function createApi(ctx, overrides = {}) {
   async function runRoutes(req, res, url) {
     const p = url.pathname;
     if (p === "/api/runs/queue" && req.method === "POST") return { queue: runs.queue(await readJson(req, 4096)) };
-    if (p === "/api/runs" && req.method === "GET") return { queue: runs.queue(), usage: vast.usage?.(), runs: runs.list().slice(0, 100).map(summary), others: await others(), gpu: await gpu.state() };
+    if (p === "/api/runs" && req.method === "GET") return { freeBytes: await freeBytes(settings.dataDir), queue: runs.queue(), usage: vast.usage?.(), runs: runs.list().slice(0, 100).map(summary), others: await others(), gpu: await gpu.state() };
     if (p === "/api/other" && req.method === "GET") { const r = await otherPoints(url.searchParams.get("id") || ""); return r || { code: 404, error: "no such run" }; }
     const m = new RegExp(`^/api/runs/${ID}(?:/([a-z]+))?$`).exec(p);
     if (!m) return null;
     const [, id, what] = m;
     if (!runs.load(id)) return { code: 404, error: "no such run" };
     if (req.method === "GET" && !what) return { run: runs.get(id), verdict: inuse.verdict(runs.load(id)) };
+    if (what === "checkpoints" && req.method === "GET") return checkpoints(runs, id, settings.saveFolder);
+    if (what === "checkpoints" && req.method === "POST") return checkpoints(runs, id, settings.saveFolder, await readJson(req, 4096));
     if (req.method === "GET" && what === "report") return { report: evaluationTools.report(runs.load(id)) };
     if (what === "compare" && req.method === "POST") return { run: summary(evaluationTools.compare(id, await readJson(req, 16_000))) };
     if (req.method === "GET" && what === "metrics") return { points: runs.metrics(id) };

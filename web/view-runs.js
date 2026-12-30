@@ -1,6 +1,6 @@
 // Runs: every job, its loss chart, its steps and its result. Expert adds the log, commands and comparing runs.
 import { dashboard } from "/dashboard.js";
-import { evaluationPanel } from "/evaluation.js";
+import { checkpointPanel, evaluationPanel } from "/evaluation.js";
 import { el, sv, set, api, post, toast, fail, act, ask, icon, num, short, when, duration, expert } from "/ui.js";
 
 const NAMES = { queued: "Waiting", running: "Running", stopping: "Stopping", done: "Done", failed: "Failed", stopped: "Stopped", preparing: "Preparing", training: "Training", installing: "Installing", cancelled: "Cancelled", planned: "Planned", writing: "Running", quiet: "Quiet" };
@@ -172,7 +172,7 @@ export default async function runsView({ root, arg, every, alive }) {
       if (parts.keys.chart !== chartKey && !parts.chart.matches(":hover")) { parts.keys.chart = chartKey; set(parts.chart, el("h2", {}, "Loss"), el("p", { class: "soft small" }, "How wrong the model still is. Falling is good."), chart(seriesOf(points))); }
     } else parts.chart.hidden = true;
     const vKey = JSON.stringify([verdict, run.status]);
-    if (parts.keys.verdict !== vKey) { parts.keys.verdict = vKey; set(parts.verdict, evaluationPanel(run), searchBlock(run) || mediaBlock(run) || verdictBlock(run, verdict, async () => { parts.keys.verdict = ""; await loadDetail(); })); }
+    if (parts.keys.verdict !== vKey) { parts.keys.verdict = vKey; set(parts.verdict, checkpointPanel(run), evaluationPanel(run), searchBlock(run) || mediaBlock(run) || verdictBlock(run, verdict, async () => { parts.keys.verdict = ""; await loadDetail(); })); }
     const text = run.log.join("\n");
     if (parts.log.textContent !== text) { const atEnd = parts.log.scrollTop + parts.log.clientHeight >= parts.log.scrollHeight - 30; parts.log.textContent = text; if (atEnd) parts.log.scrollTop = parts.log.scrollHeight; }
   }
