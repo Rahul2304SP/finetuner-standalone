@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finetuner: sign in</title>
+<style>
+  body { margin: 0; background: #000; color: #f5f5f7; font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
+  form { max-width: 360px; margin: 14vh auto; padding: 28px; background: #111114; border-radius: 24px; display: grid; gap: 12px; }
+  input, button { font: inherit; padding: 9px 12px; border-radius: 99px; border: 1px solid #2c2c33; background: #1a1a1f; color: inherit; }
+  button { background: #0a84ff; color: #fff; border-color: #0a84ff; font-weight: 600; cursor: pointer; }
+  p { margin: 0; color: #a1a1a6; }
+</style>
+</head>
+<body>
+<form method="post" action="/login">
+  <h1 style="margin:0;font-size:19px">Finetuner</h1>
+  <p>Type the access key that is set on the PC where the program runs.</p>
+  <input type="password" name="key" autocomplete="current-password" required autofocus aria-label="Access key">
+  <button type="submit">Sign in</button>
+  <p id="wrong" hidden style="color:#ff6961">That key was not right.</p>
+</form>
+<script>if (location.search.includes("wrong")) document.getElementById("wrong").hidden = false;</script>
+</body>
+</html>

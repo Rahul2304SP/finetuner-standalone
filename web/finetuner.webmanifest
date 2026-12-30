@@ -1,0 +1,13 @@
+{
+  "name": "Finetuner",
+  "short_name": "Finetuner",
+  "description": "Teach a chat, picture, video or sound model your own material, on this PC.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#0a0a0c",
+  "icons": [
+    { "src": "/finetuner-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

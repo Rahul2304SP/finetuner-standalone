@@ -1,0 +1,12 @@
+{
+ "port": 8770,
+ "listen": "127.0.0.1",
+ "accessKey": "",
+ "modelRoots": { "llm": "models/llm", "image": "models/image", "video": "models/video", "audio": "models/audio" },
+ "python": { "train": "env/Scripts/python.exe", "qwen4": "env/Scripts/python.exe" },
+ "llamaCpp": { "convertDir": "", "quantize": "" },
+ "ffmpeg": "ffmpeg",
+ "ffprobe": "ffprobe",
+ "gpu": { "mode": "auto" },
+ "watchRuns": []
+}

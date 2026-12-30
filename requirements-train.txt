@@ -1,0 +1,27 @@
+# What the training and corpus programs need. PyTorch itself comes first, for your card:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+transformers>=5.17
+peft>=0.21
+bitsandbytes>=0.46
+# Faster training of Qwen 4 and Qwen 3.5 (the trainer tests it on the card and goes without it if the test fails).
+# On Linux, rented machines included, install flash-linear-attention by hand: not tried there, so it is not automatic.
+flash-linear-attention>=0.6.2; sys_platform == "win32" and python_version >= "3.11"
+triton-windows>=3.9; sys_platform == "win32" and python_version >= "3.11"
+accelerate
+safetensors
+tokenizers
+sentencepiece
+huggingface_hub
+numpy
+pyarrow
+zstandard
+requests
+pypdf
+# turning PDFs and scans into text ("Prepare")
+pypdfium2
+pillow
+surya-ocr
+beautifulsoup4
+python-docx
+openpyxl
+gguf

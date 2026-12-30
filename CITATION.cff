@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software in your work, please cite it using these details."
+title: "Finetuner Standalone"
+type: software
+authors:
+  - family-names: Parmeshwar
+    given-names: Rahul
+repository-code: "https://github.com/Rahul2304SP/finetuner-standalone"
+license: Apache-2.0
